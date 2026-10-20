@@ -18,6 +18,28 @@ class UserService implements UserServiceInterface
         //
     }
 
+    public function list (int $perPage): LengthAwarePaginator
+    {
+        try {
+            return \App\Models\User::paginate($perPage);
+        } catch (HttpException $e) {
+            throw new HttpException($e->getStatusCode(), $e->getMessage());
+        } catch (\Exception $e) {
+            throw $e;
+        }
+    }
+
+    public function find (int $id): ?UserInterface
+    {
+        try {
+            return \App\Models\User::find($id);
+        } catch (HttpException $e) {
+            throw new HttpException($e->getStatusCode(), $e->getMessage());
+        } catch (\Exception $e) {
+            throw $e;
+        }
+    }
+
     public function create (array $data): ?UserInterface
     {
         try {

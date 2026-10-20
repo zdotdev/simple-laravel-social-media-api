@@ -15,13 +15,13 @@ interface UserServiceInterface
      * @param int $perPage
      * @return LengthAwarePaginator
      */
-    // public function list(int $perPage): LengthAwarePaginator;
+    public function list(int $perPage): LengthAwarePaginator;
 
     /**
      * @param int $id
      * @return UserInterface|null
      */
-    // public function find(int $id): ?UserInterface;
+    public function find(int $id): ?UserInterface;
 
     /**
      * @param array $data
