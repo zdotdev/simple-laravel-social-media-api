@@ -2,9 +2,16 @@
 
 namespace App\Services\Users;
 
+// Models
 use App\Models\Interfaces\UserInterface;
+
+// Interfaces
 use App\Services\Users\Interfaces\UserServiceInterface;
+
+// Utils
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+
+// Exceptions
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Symfony\Component\HttpKernel\Exception\InternalErrorException;
 
