@@ -2,7 +2,9 @@
 
 namespace App\Models\Interfaces;
 
-interface UserInterface
+use App\Models\Interfaces\ModelInterface;
+
+interface UserInterface extends ModelInterface
 {
     //
 }
