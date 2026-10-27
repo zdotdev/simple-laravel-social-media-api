@@ -1,0 +1,35 @@
+name: Sync PR Title to First Commit
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  update-title:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Update PR Title
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { execSync } = require('child_process');
+            // Get the commit message of the earliest unique commit on the PR branch
+            const baseSha = context.payload.pull_request.base.sha;
+            const firstCommitMessage = execSync(`git log --format=%s ${baseSha}..HEAD | tail -1`).toString().trim();
+
+            // Only update if it doesn't already match to avoid loops
+            if (context.payload.pull_request.title !== firstCommitMessage && firstCommitMessage) {
+              await github.rest.pulls.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                pull_number: context.payload.pull_request.number,
+                title: firstCommitMessage
+              });
+            }
