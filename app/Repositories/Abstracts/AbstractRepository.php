@@ -12,6 +12,7 @@ use ReflectionClass;
 // Utils
 use Illuminate\Support\Facades\Log;
 use Illuminate\Database\Eloquent\Collection;
+use Throwable;
 
 class AbstractRepository implements AbstractRepositoryInterface
 {
@@ -39,10 +40,9 @@ class AbstractRepository implements AbstractRepositoryInterface
     {
         try {
             return $this->model->create($data);
-        } catch (\Throwable $e) {
-            Log::error($e->getMessage());
+        } catch (Throwable $e) {
+            $this->throwError($e->getMessage());
         }
-        return null;
     }
 
     /**
@@ -55,24 +55,22 @@ class AbstractRepository implements AbstractRepositoryInterface
     {
         try {
             return $this->model->updateOrCreate($attributes, $values);
-        } catch (\Throwable $e) {
-            Log::error($e->getMessage());
+        } catch (Throwable $e) {
+            $this->throwError($e->getMessage());
         }
-        return null;
     }
 
     /**
      * Summary of get all model instances.
      * @return Collection
      */
-    public function all(): Collection
+    public function all(): ?Collection
     {
         try {
             return $this->model->all();
-        } catch (\Throwable $e) {
-            Log::error($e->getMessage());
+        } catch (Throwable $e) {
+            $this->throwError($e->getMessage());
         }
-        return new Collection();
     }
 
     /**
@@ -93,11 +91,12 @@ class AbstractRepository implements AbstractRepositoryInterface
                 $model->update($this->separateFillable($model, $data));
 
                 return $model;
+            } else {
+                $this->throwError('Model not found for update.');
             }
-        } catch (\Throwable $e) {
-            Log::error($e->getMessage());
+        } catch (Throwable $e) {
+            $this->throwError($e->getMessage());
         }
-        return null;
     }
 
     /**
@@ -118,11 +117,12 @@ class AbstractRepository implements AbstractRepositoryInterface
                 /** @var ModelInterface|\Illuminate\Database\Eloquent\Model $model */
                 $model->update($this->separateFillable($model, $data));
                 return $model;
+            } else {
+                $this->throwError('Model not found for update without global scopes.');
             }
-        } catch (\Throwable $e) {
-            Log::error($e->getMessage());
+        } catch (Throwable $e) {
+            $this->throwError($e->getMessage());
         }
-        return null;
     }
 
     /**
@@ -157,11 +157,12 @@ class AbstractRepository implements AbstractRepositoryInterface
 
             if ($model) {
                 return $this->model->delete();
+            } else {
+                $this->throwError('Model not found for deletion.');
             }
-        } catch (\Throwable $e) {
-            Log::error($e->getMessage());
+        } catch (Throwable $e) {
+            $this->throwError($e->getMessage());
         }
-        return null;
     }
 
     /**
@@ -171,14 +172,18 @@ class AbstractRepository implements AbstractRepositoryInterface
      */
     public function deleteWithoutGlobalScopes(int $id): ?bool
     {
-        $model = $this->findWithoutGlobalScope($id);
+        try {
+            $model = $this->findWithoutGlobalScope($id);
 
-        if ($model) {
-            /** @var ModelInterface|\Illuminate\Database\Eloquent\Model $model */
-            return $model->delete();
+            if ($model) {
+                /** @var ModelInterface|\Illuminate\Database\Eloquent\Model $model */
+                return $model->delete();
+            } else {
+                $this->throwError('Model not found for deletion without global scopes.');
+            }
+        } catch (Throwable $e) {
+            $this->throwError($e->getMessage());
         }
-
-        return null;
     }
 
     /**
@@ -199,5 +204,18 @@ class AbstractRepository implements AbstractRepositoryInterface
         }
 
         return $onlyFillable;
+    }
+
+    /**
+     * Summary of throwError
+     * Throws an exception with the given error message and logs it to the console.
+     * @param string $message
+     * @throws \Exception
+     * @return never
+     */
+    private function throwError(string $message)
+    {
+        Log::channel('console')->info('Abstract Repository Error: ' . $message);
+        throw new \Exception($message);
     }
 }
