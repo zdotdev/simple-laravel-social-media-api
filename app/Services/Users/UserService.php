@@ -28,4 +28,26 @@ class UserService implements UserServiceInterface
     )
     {
     }
+
+    /**
+     * Summary of create a new user
+     * @param array $data
+     * @throws HttpException
+     * @return UserInterface|null
+     */
+    public function create(array $data): ?UserInterface
+    {
+        try {
+            return $this->usersRepository->create([
+                'first_name' => $data['firstName'],
+                'last_name' => $data['lastName'],
+                'username' => $data['username'],
+                'email' => $data['email'],
+                'mobile_number' => $data['mobileNumber'],
+                'password' => $data['password']
+            ]);
+        } catch (\Exception $e) {
+            throw new HttpException(500, $e->getMessage());
+        }
+    }
 }

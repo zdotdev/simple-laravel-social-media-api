@@ -12,6 +12,10 @@ use App\Repositories\Users\Interfaces\UsersRepositoryInterface;
 use App\Repositories\Abstracts\AbstractRepository;
 use App\Repositories\Users\UsersRepository;
 
+// Models
+use App\Models\Interfaces\ModelInterface;
+use App\Models\Interfaces\UserInterface;
+
 class RepositoryServiceProvider extends ServiceProvider
 {
     /**
@@ -19,8 +23,13 @@ class RepositoryServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        $this->app->bind(AbstractRepositoryInterface::class, AbstractRepository::class);
-        $this->app->bind(UsersRepositoryInterface::class, UsersRepository::class);
+        $this->app->scoped(AbstractRepositoryInterface::class, fn () => new AbstractRepository(
+            $this->app->make(ModelInterface::class)
+        ));
+
+        $this->app->scoped(UsersRepositoryInterface::class, fn () => new UsersRepository(
+            $this->app->make(UserInterface::class)
+        ));
     }
 
     /**

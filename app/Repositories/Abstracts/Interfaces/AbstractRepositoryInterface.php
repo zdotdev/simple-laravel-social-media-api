@@ -16,7 +16,7 @@ interface AbstractRepositoryInterface
     /**
      * @return Collection
      */
-    public function all(): Collection;
+    public function all(): ?Collection;
 
     /**
      * @param int|ModelInterface $model
