@@ -17,5 +17,5 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
  */
 interface UserServiceInterface extends AbstractServiceInterface
 {
-    //
+    public function create(array $data): ?UserInterface;
 }
