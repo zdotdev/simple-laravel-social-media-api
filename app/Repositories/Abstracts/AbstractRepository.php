@@ -10,7 +10,8 @@ use App\Models\Interfaces\ModelInterface;
 use ReflectionClass;
 
 // Utils
-use Illuminate\Support\Facades\Log;
+use App\helpers\Logs\ConsoleLogHelper;
+use App\Helpers\Errors\ThrowErrorHelper;
 use Illuminate\Database\Eloquent\Collection;
 use Throwable;
 
@@ -213,9 +214,9 @@ class AbstractRepository implements AbstractRepositoryInterface
      * @throws \Exception
      * @return never
      */
-    private function throwError(string $message)
+    private function throwError(string $message): void
     {
-        Log::channel('console')->info('Abstract Repository Error: ' . $message);
-        throw new \Exception($message);
+        ConsoleLogHelper::consoleLog('Abstract Repository', $message);
+        ThrowErrorHelper::throwError($message);
     }
 }
