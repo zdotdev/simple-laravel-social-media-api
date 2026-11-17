@@ -22,6 +22,7 @@ return new class extends Migration
             $table->string('refresh_token')->nullable()->after('password');
             $table->timestamp('created_at')->useCurrent();
             $table->timestamp('updated_at')->useCurrent()->useCurrentOnUpdate();
+            $table->timestamp('email_verified_at')->nullable();
         });
     }
 
