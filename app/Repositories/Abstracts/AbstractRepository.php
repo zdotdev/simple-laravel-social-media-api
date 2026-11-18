@@ -136,6 +136,20 @@ class AbstractRepository implements AbstractRepositoryInterface
         return $this->model->find($id);
     }
 
+    /**
+     * Find a model instance by the given criteria.
+     * @param array $criteria
+     * @return ModelInterface|null
+     */
+    public function findOneBy(array $criteria): ?ModelInterface
+    {
+        try {
+            return $this->model->where($criteria)->first();
+        } catch (Throwable $e) {
+            $this->throwError($e->getMessage());
+        }
+    }
+
     public function findByIds(array $ids): Collection
     {
         return $this->model->whereIn('id', $ids)->get();
