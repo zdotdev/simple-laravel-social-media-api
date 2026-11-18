@@ -10,7 +10,8 @@ use App\Models\Interfaces\ModelInterface;
 use ReflectionClass;
 
 // Utils
-use Illuminate\Support\Facades\Log;
+use App\helpers\Logs\ConsoleLogHelper;
+use App\Helpers\Errors\ThrowErrorHelper;
 use Illuminate\Database\Eloquent\Collection;
 use Throwable;
 
@@ -135,6 +136,20 @@ class AbstractRepository implements AbstractRepositoryInterface
         return $this->model->find($id);
     }
 
+    /**
+     * Find a model instance by the given criteria.
+     * @param array $criteria
+     * @return ModelInterface|null
+     */
+    public function findOneBy(array $criteria): ?ModelInterface
+    {
+        try {
+            return $this->model->where($criteria)->first();
+        } catch (Throwable $e) {
+            $this->throwError($e->getMessage());
+        }
+    }
+
     public function findByIds(array $ids): Collection
     {
         return $this->model->whereIn('id', $ids)->get();
@@ -213,9 +228,9 @@ class AbstractRepository implements AbstractRepositoryInterface
      * @throws \Exception
      * @return never
      */
-    private function throwError(string $message)
+    private function throwError(string $message): void
     {
-        Log::channel('console')->info('Abstract Repository Error: ' . $message);
-        throw new \Exception($message);
+        ConsoleLogHelper::consoleLog('Abstract Repository', $message);
+        ThrowErrorHelper::throwError($message);
     }
 }

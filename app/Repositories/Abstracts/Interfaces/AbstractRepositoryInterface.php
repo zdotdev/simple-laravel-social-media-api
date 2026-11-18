@@ -39,6 +39,12 @@ interface AbstractRepositoryInterface
     public function find(int $id): ?ModelInterface;
 
     /**
+     * @param array $criteria
+     * @return ModelInterface|null
+     */
+    public function findOneBy(array $criteria): ?ModelInterface;
+
+    /**
      * @param array $ids
      * @return Collection
      */
