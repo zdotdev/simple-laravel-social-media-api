@@ -5,9 +5,10 @@ namespace App\Http\Requests\Auth;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
+// Utils
 use Illuminate\Contracts\Validation\Validator;
-
 use App\Helpers\Errors\ValidationErrorHelper;
+use App\Rules\StrongPassword;
 
 class RegisterRequest extends FormRequest
 {
@@ -32,7 +33,7 @@ class RegisterRequest extends FormRequest
             'username' => ['required', 'string', 'max:255', 'unique:users,username'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'mobileNumber' => ['required', 'string', 'max:255', 'unique:users,mobile_number'],
-            'password' => ['required', 'string', 'min:8', 'confirmed:passwordConfirmation'], // Custom confirmation field name passwordConfirmation
+            'password' => ['required', 'string', 'confirmed:passwordConfirmation', new StrongPassword], // Custom confirmation field name passwordConfirmation
         ];
     }
 
