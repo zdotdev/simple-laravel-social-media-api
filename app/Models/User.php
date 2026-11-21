@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 // Interface
-use App\Models\Interfaces\VerificationStatusInterface;
+use App\Models\VerificationStatus;
 use App\Models\Interfaces\UserInterface;
 
 // class User extends Authenticatable implements UserInterface, MustVerifyEmail
@@ -66,6 +66,6 @@ class User extends Authenticatable implements UserInterface
 
     public function verificationStatus(): HasOne
     {
-        return $this->hasOne(VerificationStatusInterface::class);
+        return $this->hasOne(VerificationStatus::class);
     }
 }
