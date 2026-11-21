@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 
 // Models
-use App\Models\Interfaces\ModelInterface;
+use App\Models\User;
 
 // Relations
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -15,6 +15,8 @@ use App\Models\Interfaces\VerificationStatusInterface;
 
 class VerificationStatus extends Model implements VerificationStatusInterface
 {
+    protected $table = 'verification_status';
+
     protected $fillable = [
         'user_id',
         'status',
@@ -24,7 +26,7 @@ class VerificationStatus extends Model implements VerificationStatusInterface
 
     public function user(): BelongsTo
     {
-        return $this->belongsTo(ModelInterface::class);
+        return $this->belongsTo(User::class);
     }
 }
 
