@@ -28,12 +28,12 @@ class RegisteredUserController extends Controller
     public function store(RegisterRequest $request): Response
     {
         $this->userServiceInterface->create([
-            'firstName' => $request->firstName,
-            'lastName' => $request->lastName,
+            'first_name' => $request->firstName,
+            'last_name' => $request->lastName,
             'username' => $request->username,
             'email' => $request->email,
-            'mobileNumber' => $request->mobileNumber,
-            'password' => Hash::make($request->password),
+            'mobile_number' => $request->mobileNumber,
+            'password' => $request->password,
         ]);
 
         // event(new Registered($user));
