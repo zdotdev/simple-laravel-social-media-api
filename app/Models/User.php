@@ -9,7 +9,10 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
+// Interface
+use App\Models\VerificationStatus;
 use App\Models\Interfaces\UserInterface;
 
 // class User extends Authenticatable implements UserInterface, MustVerifyEmail
@@ -52,5 +55,17 @@ class User extends Authenticatable implements UserInterface
         return [
             'password' => 'hashed',
         ];
+    }
+
+    protected static function booted(): void
+    {
+        static::created(function (User $user) {
+            $user->verificationStatus()->create([]);
+        });
+    }
+
+    public function verificationStatus(): HasOne
+    {
+        return $this->hasOne(VerificationStatus::class);
     }
 }

@@ -10,7 +10,6 @@ use App\Models\Interfaces\ModelInterface;
 use ReflectionClass;
 
 // Utils
-use App\helpers\Logs\ConsoleLogHelper;
 use App\Helpers\Errors\ThrowErrorHelper;
 use Illuminate\Database\Eloquent\Collection;
 use Throwable;
@@ -42,7 +41,7 @@ class AbstractRepository implements AbstractRepositoryInterface
         try {
             return $this->model->create($data);
         } catch (Throwable $e) {
-            $this->throwError($e->getMessage());
+            ThrowErrorHelper::throwErrorWithLogs(__METHOD__, $e->getMessage());
         }
     }
 
@@ -57,7 +56,7 @@ class AbstractRepository implements AbstractRepositoryInterface
         try {
             return $this->model->updateOrCreate($attributes, $values);
         } catch (Throwable $e) {
-            $this->throwError($e->getMessage());
+            ThrowErrorHelper::throwErrorWithLogs(__METHOD__, $e->getMessage());
         }
     }
 
@@ -70,7 +69,7 @@ class AbstractRepository implements AbstractRepositoryInterface
         try {
             return $this->model->all();
         } catch (Throwable $e) {
-            $this->throwError($e->getMessage());
+            ThrowErrorHelper::throwErrorWithLogs(__METHOD__, $e->getMessage());
         }
     }
 
@@ -93,10 +92,10 @@ class AbstractRepository implements AbstractRepositoryInterface
 
                 return $model;
             } else {
-                $this->throwError('Model not found for update.');
+                ThrowErrorHelper::throwErrorWithLogs(__METHOD__, 'Model not found for update.');
             }
         } catch (Throwable $e) {
-            $this->throwError($e->getMessage());
+            ThrowErrorHelper::throwErrorWithLogs('Abstract Repository', $e->getMessage());
         }
     }
 
@@ -119,10 +118,10 @@ class AbstractRepository implements AbstractRepositoryInterface
                 $model->update($this->separateFillable($model, $data));
                 return $model;
             } else {
-                $this->throwError('Model not found for update without global scopes.');
+                ThrowErrorHelper::throwErrorWithLogs(__METHOD__, 'Model not found for update without global scopes.');
             }
         } catch (Throwable $e) {
-            $this->throwError($e->getMessage());
+            ThrowErrorHelper::throwErrorWithLogs(__METHOD__, $e->getMessage());
         }
     }
 
@@ -146,7 +145,7 @@ class AbstractRepository implements AbstractRepositoryInterface
         try {
             return $this->model->where($criteria)->first();
         } catch (Throwable $e) {
-            $this->throwError($e->getMessage());
+            ThrowErrorHelper::throwErrorWithLogs(__METHOD__, $e->getMessage());
         }
     }
 
@@ -173,10 +172,10 @@ class AbstractRepository implements AbstractRepositoryInterface
             if ($model) {
                 return $this->model->delete();
             } else {
-                $this->throwError('Model not found for deletion.');
+                ThrowErrorHelper::throwErrorWithLogs(__METHOD__, 'Model not found for deletion.');
             }
         } catch (Throwable $e) {
-            $this->throwError($e->getMessage());
+            ThrowErrorHelper::throwErrorWithLogs(__METHOD__, $e->getMessage());
         }
     }
 
@@ -194,10 +193,10 @@ class AbstractRepository implements AbstractRepositoryInterface
                 /** @var ModelInterface|\Illuminate\Database\Eloquent\Model $model */
                 return $model->delete();
             } else {
-                $this->throwError('Model not found for deletion without global scopes.');
+                ThrowErrorHelper::throwErrorWithLogs(__METHOD__, 'Model not found for deletion without global scopes.');
             }
         } catch (Throwable $e) {
-            $this->throwError($e->getMessage());
+            ThrowErrorHelper::throwErrorWithLogs(__METHOD__, $e->getMessage());
         }
     }
 
@@ -219,18 +218,5 @@ class AbstractRepository implements AbstractRepositoryInterface
         }
 
         return $onlyFillable;
-    }
-
-    /**
-     * Summary of throwError
-     * Throws an exception with the given error message and logs it to the console.
-     * @param string $message
-     * @throws \Exception
-     * @return never
-     */
-    private function throwError(string $message): void
-    {
-        ConsoleLogHelper::consoleLog('Abstract Repository', $message);
-        ThrowErrorHelper::throwError($message);
     }
 }
