@@ -130,7 +130,7 @@ class AbstractRepository implements AbstractRepositoryInterface
      * @param int $id
      * @return ModelInterface|null
      */
-    public function find(int $id): ?ModelInterface
+    public function find(string|int $id): ?ModelInterface
     {
         return $this->model->find($id);
     }
@@ -161,10 +161,10 @@ class AbstractRepository implements AbstractRepositoryInterface
 
     /**
      * Delete a model instance by its ID.
-     * @param int $id
+     * @param string|int $id
      * @return bool|null
      */
-    public function delete(int $id): ?bool
+    public function delete(string|int $id): ?bool
     {
         try {
             $model = $this->find($id);

@@ -36,7 +36,7 @@ interface AbstractRepositoryInterface
      * @param int $id
      * @return ModelInterface|null
      */
-    public function find(int $id): ?ModelInterface;
+    public function find(string|int $id): ?ModelInterface;
 
     /**
      * @param array $criteria
@@ -57,10 +57,10 @@ interface AbstractRepositoryInterface
     public function findWithoutGlobalScope(int $id): ?ModelInterface;
 
     /**
-     * @param int $id
+     * @param string|int $id
      * @return bool|null
      */
-    public function delete(int $id): ?bool;
+    public function delete(string|int $id): ?bool;
 
     /**
      * @param int $id
