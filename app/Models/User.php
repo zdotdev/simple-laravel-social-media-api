@@ -15,8 +15,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use App\Models\VerificationStatus;
 use App\Models\Interfaces\UserInterface;
 
-// class User extends Authenticatable implements UserInterface, MustVerifyEmail
-class User extends Authenticatable implements UserInterface
+class User extends Authenticatable implements UserInterface, MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable, HasApiTokens, HasUuids;
