@@ -34,7 +34,7 @@ class RegistrationTest extends TestCase
 
     public function test_register_user(): void
     {
-        $response = $this->postJson('register', [
+        $response = $this->postJson(route('register'), [
             'firstName' => fake()->firstName(),
             'lastName' => fake()->lastName(),
             'username' => fake()->userName(),
@@ -49,7 +49,7 @@ class RegistrationTest extends TestCase
 
     public function test_register_user_with_weak_password(): void
     {
-        $response = $this->postJson('register', [
+        $response = $this->postJson(route('register'), [
             'firstName' => fake()->firstName(),
             'lastName' => fake()->lastName(),
             'username' => fake()->userName(),
@@ -66,7 +66,7 @@ class RegistrationTest extends TestCase
     {
         $userOne = User::factory()->create();
 
-        $userTwo = $this->postJson('register', [
+        $userTwo = $this->postJson(route('register'), [
             'firstName' => fake()->firstName(),
             'lastName' => fake()->lastName(),
             'username' => fake()->userName(),
@@ -83,7 +83,7 @@ class RegistrationTest extends TestCase
     {
         $userOne = User::factory()->create();
 
-        $response = $this->postJson('register', [
+        $response = $this->postJson(route('register'), [
             'firstName' => fake()->firstName(),
             'lastName' => fake()->lastName(),
             'username' => $userOne->username,
@@ -100,7 +100,7 @@ class RegistrationTest extends TestCase
     {
         $userOne = User::factory()->create();
 
-        $response = $this->postJson('register', [
+        $response = $this->postJson(route('register'), [
             'firstName' => fake()->firstName(),
             'lastName' => fake()->lastName(),
             'username' => fake()->userName(),
@@ -115,7 +115,7 @@ class RegistrationTest extends TestCase
 
     public function test_register_user_with_existing_password_confirmation_mismatch(): void
     {
-        $response = $this->postJson('register', [
+        $response = $this->postJson(route('register'), [
             'firstName' => fake()->firstName(),
             'lastName' => fake()->lastName(),
             'username' => fake()->userName(),
@@ -130,7 +130,7 @@ class RegistrationTest extends TestCase
 
     public function test_register_user_with_missing_password_confirmation(): void
     {
-        $response = $this->postJson('register', [
+        $response = $this->postJson(route('register'), [
             'firstName' => fake()->firstName(),
             'lastName' => fake()->lastName(),
             'username' => fake()->userName(),
@@ -144,7 +144,7 @@ class RegistrationTest extends TestCase
 
     public function test_register_user_with_missing_first_name(): void
     {
-        $response = $this->postJson('register', [
+        $response = $this->postJson(route('register'), [
             'lastName' => fake()->lastName(),
             'username' => fake()->userName(),
             'email' => fake()->unique()->safeEmail(),
@@ -158,7 +158,7 @@ class RegistrationTest extends TestCase
 
     public function test_register_user_with_missing_last_name(): void
     {
-        $response = $this->postJson('register', [
+        $response = $this->postJson(route('register'), [
             'firstName' => fake()->firstName(),
             'username' => fake()->userName(),
             'email' => fake()->unique()->safeEmail(),
@@ -172,7 +172,7 @@ class RegistrationTest extends TestCase
 
     public function test_register_user_with_missing_username(): void
     {
-        $response = $this->postJson('register', [
+        $response = $this->postJson(route('register'), [
             'lastName' => fake()->lastName(),
             'firstName' => fake()->firstName(),
             'email' => fake()->unique()->safeEmail(),
@@ -186,7 +186,7 @@ class RegistrationTest extends TestCase
 
     public function test_register_user_with_missing_email(): void
     {
-        $response = $this->postJson('register', [
+        $response = $this->postJson(route('register'), [
             'lastName' => fake()->lastName(),
             'firstName' => fake()->firstName(),
             'username' => fake()->userName(),
@@ -200,7 +200,7 @@ class RegistrationTest extends TestCase
 
     public function test_register_user_with_missing_mobile_number(): void
     {
-        $response = $this->postJson('register', [
+        $response = $this->postJson(route('register'), [
             'lastName' => fake()->lastName(),
             'firstName' => fake()->firstName(),
             'username' => fake()->userName(),
@@ -214,7 +214,7 @@ class RegistrationTest extends TestCase
 
     public function test_register_user_with_missing_password(): void
     {
-        $response = $this->postJson('register', [
+        $response = $this->postJson(route('register'), [
             'lastName' => fake()->lastName(),
             'firstName' => fake()->firstName(),
             'username' => fake()->userName(),
