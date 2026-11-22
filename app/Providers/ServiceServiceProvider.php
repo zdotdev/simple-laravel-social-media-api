@@ -29,6 +29,7 @@ class ServiceServiceProvider extends ServiceProvider
         ));
 
         $this->app->scoped(VerificationStatusServiceInterface::class, fn () => new VerificationStatusService(
+            $this->app->make(UserServiceInterface::class),
             $this->app->make(VerificationStatusRepositoryInterface::class)
         ));
     }
