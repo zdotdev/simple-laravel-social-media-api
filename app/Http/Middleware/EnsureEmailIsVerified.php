@@ -7,6 +7,9 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
+// Services
+use App\Services\VerificationStatus\Interfaces\VerificationStatusServiceInterface;
+
 class EnsureEmailIsVerified
 {
     /**
@@ -14,11 +17,20 @@ class EnsureEmailIsVerified
      *
      * @param  Closure(Request): (Response)  $next
      */
+    private VerificationStatusServiceInterface $verificationStatusService;
+
+    public function __construct(VerificationStatusServiceInterface $verificationStatusService)
+    {
+        $this->verificationStatusService = $verificationStatusService;
+    }
+
     public function handle(Request $request, Closure $next): Response
     {
+        $getUserVerificationStatus = $this->verificationStatusService->checkVerificationStatus($request->user()->id);
+
         if (! $request->user() ||
             ($request->user() instanceof MustVerifyEmail &&
-            ! $request->user()->hasVerifiedEmail())) {
+            $getUserVerificationStatus !== 'verified')) {
             return response()->json(['message' => 'Your email address is not verified.'], 409);
         }
 

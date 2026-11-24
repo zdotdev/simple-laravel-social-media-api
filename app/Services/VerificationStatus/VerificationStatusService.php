@@ -59,4 +59,19 @@ class VerificationStatusService extends AbstractService implements VerificationS
 
         return true;
     }
+
+    /**
+     * Checks the verification status of a given entity by its ID.
+     * @param string $id The ID of the entity to check.
+     */
+    public function checkVerificationStatus(string $id): string
+    {
+        $verificationStatus = $this->findOneBy(['user_id' => $id]);
+
+        if (!$verificationStatus) {
+            throw new Exception('Can\'t check status');
+        }
+
+        return $verificationStatus->status;
+    }
 }
