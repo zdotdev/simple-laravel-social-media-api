@@ -14,8 +14,8 @@ use App\Repositories\VerificationStatus\Interfaces\VerificationStatusRepositoryI
 
 // Utils
 use Exception;
-use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 use App\Exceptions\EmailAlreadyVerified;
+use App\Exceptions\UserNotFound;
 
 class VerificationStatusService extends AbstractService implements VerificationStatusServiceInterface
 {
@@ -38,7 +38,7 @@ class VerificationStatusService extends AbstractService implements VerificationS
         $user = $this->userService->findByUuid($id);
 
         if (!$user) {
-            throw new Exception('User not found');
+            throw new UserNotFound('User not found');
         }
 
         if (!hash_equals(sha1($user->getEmailForVerification()), $hash)) {

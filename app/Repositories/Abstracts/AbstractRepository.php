@@ -10,9 +10,7 @@ use App\Models\Interfaces\ModelInterface;
 use ReflectionClass;
 
 // Utils
-use App\Helpers\Errors\ThrowErrorHelper;
 use Illuminate\Database\Eloquent\Collection;
-use Throwable;
 
 class AbstractRepository implements AbstractRepositoryInterface
 {
@@ -38,11 +36,7 @@ class AbstractRepository implements AbstractRepositoryInterface
      */
     public function create(array $data): ?ModelInterface
     {
-        try {
-            return $this->model->create($data);
-        } catch (Throwable $e) {
-            ThrowErrorHelper::throwErrorWithLogs(__METHOD__, $e->getMessage());
-        }
+        return $this->model->create($data);
     }
 
     /**
@@ -53,11 +47,7 @@ class AbstractRepository implements AbstractRepositoryInterface
      */
     public function updateOrCreate(array $attributes, array $values): ?ModelInterface
     {
-        try {
-            return $this->model->updateOrCreate($attributes, $values);
-        } catch (Throwable $e) {
-            ThrowErrorHelper::throwErrorWithLogs(__METHOD__, $e->getMessage());
-        }
+        return $this->model->updateOrCreate($attributes, $values);
     }
 
     /**
@@ -66,11 +56,7 @@ class AbstractRepository implements AbstractRepositoryInterface
      */
     public function all(): ?Collection
     {
-        try {
-            return $this->model->all();
-        } catch (Throwable $e) {
-            ThrowErrorHelper::throwErrorWithLogs(__METHOD__, $e->getMessage());
-        }
+        return $this->model->all();
     }
 
     /**
@@ -81,22 +67,20 @@ class AbstractRepository implements AbstractRepositoryInterface
      */
     public function update(ModelInterface|int $model, array $data): ?ModelInterface
     {
-        try {
-            $modelClass = get_class($this->model);
-            if (!$model instanceof $modelClass) {
-                $model = $this->find($model);
-            }
-            if ($model) {
-                /** @var ModelInterface|\Illuminate\Database\Eloquent\Model $model */
-                $model->update($this->separateFillable($model, $data));
+        $modelClass = get_class($this->model);
 
-                return $model;
-            } else {
-                ThrowErrorHelper::throwErrorWithLogs(__METHOD__, 'Model not found for update.');
-            }
-        } catch (Throwable $e) {
-            ThrowErrorHelper::throwErrorWithLogs('Abstract Repository', $e->getMessage());
+        if (!$model instanceof $modelClass) {
+            $model = $this->find($model);
         }
+
+        if ($model) {
+            /** @var ModelInterface|\Illuminate\Database\Eloquent\Model $model */
+            $model->update($this->separateFillable($model, $data));
+
+            return $model;
+        }
+
+        return null;
     }
 
     /**
@@ -107,22 +91,18 @@ class AbstractRepository implements AbstractRepositoryInterface
      */
     public function updateWithoutGlobalScopes(ModelInterface|int $model, array $data): ?ModelInterface
     {
-        try {
-            $modelClass = (new ReflectionClass($this->model))->getName();
-            if (!$model instanceof $modelClass) {
-                $model = $this->findWithoutGlobalScope($model);
-            }
-
-            if ($model) {
-                /** @var ModelInterface|\Illuminate\Database\Eloquent\Model $model */
-                $model->update($this->separateFillable($model, $data));
-                return $model;
-            } else {
-                ThrowErrorHelper::throwErrorWithLogs(__METHOD__, 'Model not found for update without global scopes.');
-            }
-        } catch (Throwable $e) {
-            ThrowErrorHelper::throwErrorWithLogs(__METHOD__, $e->getMessage());
+        $modelClass = (new ReflectionClass($this->model))->getName();
+        if (!$model instanceof $modelClass) {
+            $model = $this->findWithoutGlobalScope($model);
         }
+
+        if ($model) {
+            /** @var ModelInterface|\Illuminate\Database\Eloquent\Model $model */
+            $model->update($this->separateFillable($model, $data));
+            return $model;
+        }
+
+        return null;
     }
 
     /**
@@ -142,11 +122,7 @@ class AbstractRepository implements AbstractRepositoryInterface
      */
     public function findOneBy(array $criteria): ?ModelInterface
     {
-        try {
-            return $this->model->where($criteria)->first();
-        } catch (Throwable $e) {
-            ThrowErrorHelper::throwErrorWithLogs(__METHOD__, $e->getMessage());
-        }
+        return $this->model->where($criteria)->first();
     }
 
     public function findByIds(array $ids): Collection
@@ -166,17 +142,14 @@ class AbstractRepository implements AbstractRepositoryInterface
      */
     public function delete(string|int $id): ?bool
     {
-        try {
-            $model = $this->find($id);
+        $model = $this->find($id);
 
-            if ($model) {
-                return $this->model->delete();
-            } else {
-                ThrowErrorHelper::throwErrorWithLogs(__METHOD__, 'Model not found for deletion.');
-            }
-        } catch (Throwable $e) {
-            ThrowErrorHelper::throwErrorWithLogs(__METHOD__, $e->getMessage());
+        if ($model) {
+            /** @var ModelInterface|\Illuminate\Database\Eloquent\Model $model */
+            return $model->delete();
         }
+
+        return null;
     }
 
     /**
@@ -186,18 +159,14 @@ class AbstractRepository implements AbstractRepositoryInterface
      */
     public function deleteWithoutGlobalScopes(int $id): ?bool
     {
-        try {
-            $model = $this->findWithoutGlobalScope($id);
+        $model = $this->findWithoutGlobalScope($id);
 
-            if ($model) {
-                /** @var ModelInterface|\Illuminate\Database\Eloquent\Model $model */
-                return $model->delete();
-            } else {
-                ThrowErrorHelper::throwErrorWithLogs(__METHOD__, 'Model not found for deletion without global scopes.');
-            }
-        } catch (Throwable $e) {
-            ThrowErrorHelper::throwErrorWithLogs(__METHOD__, $e->getMessage());
+        if ($model) {
+            /** @var ModelInterface|\Illuminate\Database\Eloquent\Model $model */
+            return $model->delete();
         }
+
+        return null;
     }
 
     /**

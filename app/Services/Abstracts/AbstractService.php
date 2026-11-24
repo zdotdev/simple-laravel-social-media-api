@@ -11,10 +11,6 @@ use App\Repositories\Abstracts\Interfaces\AbstractRepositoryInterface;
 // Interfaces
 use App\Services\Abstracts\Interfaces\AbstractServiceInterface;
 
-// Utils
-use App\Helpers\Errors\ThrowErrorHelper;
-use Exception;
-
 /**
  * @template TModel of ModelInterface
  */
@@ -37,11 +33,7 @@ class AbstractService implements AbstractServiceInterface
      */
     public function create(array $data): ModelInterface
     {
-        try {
-            return $this->abstractRepository->create($data);
-        } catch (Exception $e) {
-            ThrowErrorHelper::throwErrorWithLogs(__METHOD__, $e->getMessage());
-        }
+        return $this->abstractRepository->create($data);
     }
 
     /**
@@ -52,11 +44,7 @@ class AbstractService implements AbstractServiceInterface
      */
     public function update(int $id, array $data): ModelInterface
     {
-        try {
-            return $this->abstractRepository->update($id, $data);
-        } catch (Exception $e) {
-            ThrowErrorHelper::throwErrorWithLogs(__METHOD__, $e->getMessage());
-        }
+        return $this->abstractRepository->update($id, $data);
     }
 
     /**
@@ -66,10 +54,6 @@ class AbstractService implements AbstractServiceInterface
      */
     public function findOneBy(array $criteria): ?ModelInterface
     {
-        try {
-            return $this->abstractRepository->findOneBy($criteria);
-        } catch (Exception $e) {
-            ThrowErrorHelper::throwErrorWithLogs(__METHOD__, $e->getMessage());
-        }
+        return $this->abstractRepository->findOneBy($criteria);
     }
 }

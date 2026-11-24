@@ -14,10 +14,6 @@ use App\Models\Interfaces\UserInterface;
 // Repositories
 use App\Repositories\Users\Interfaces\UsersRepositoryInterface;
 
-// Utils
-use App\Helpers\Errors\ThrowErrorHelper;
-use Exception;
-
 class UserService extends AbstractService implements UserServiceInterface
 {
     /**
@@ -39,10 +35,6 @@ class UserService extends AbstractService implements UserServiceInterface
      */
     public function findByUuid(string $uuid): ?UserInterface
     {
-        try {
-            return $this->usersRepository->findByUuid($uuid);
-        } catch (Exception $e) {
-            ThrowErrorHelper::throwErrorWithLogs(__METHOD__, $e->getMessage());
-        }
+        return $this->usersRepository->findByUuid($uuid);
     }
 }
