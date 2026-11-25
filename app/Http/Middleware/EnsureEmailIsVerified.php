@@ -26,11 +26,11 @@ class EnsureEmailIsVerified
 
     public function handle(Request $request, Closure $next): Response
     {
-        $getUserVerificationStatus = $this->verificationStatusService->checkVerificationStatus($request->user()->id);
+        $getUserVerificationStatus = $this->verificationStatusService->findOneBy(['user_id' => $request->user()->id]);
 
         if (! $request->user() ||
             ($request->user() instanceof MustVerifyEmail &&
-            $getUserVerificationStatus !== 'verified')) {
+            $getUserVerificationStatus->status !== 'verified')) {
             return response()->json(['message' => 'Your email address is not verified.'], 409);
         }
 
