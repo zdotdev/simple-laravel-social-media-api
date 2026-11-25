@@ -92,6 +92,13 @@ class RegistrationTest extends TestCase
         $userTwo->assertStatus(409);
     }
 
+    public function test_register_user_with_invalid_email(): void
+    {
+        $response = $this->registerUser(email: 'invalid-email');
+
+        $response->assertStatus(409);
+    }
+
     public function test_register_user_with_existing_username(): void
     {
         $userOne = $this->registerUser();
