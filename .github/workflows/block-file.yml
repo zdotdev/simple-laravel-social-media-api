@@ -1,0 +1,16 @@
+name: Prevent File Change
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  block-specific-file:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    steps:
+      - name: Block changes to target file
+        uses: xalvarez/prevent-file-change-action@v3
+        with:
+          githubToken: ${{ secrets.GITHUB_TOKEN }}
+          pattern: '^\.gitignore$'
