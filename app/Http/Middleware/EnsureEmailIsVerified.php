@@ -26,7 +26,7 @@ class EnsureEmailIsVerified
 
     public function handle(Request $request, Closure $next): Response
     {
-        $getUserVerificationStatus = $this->verificationStatusService->findOneBy(['user_id' => $request->user()->id]);
+        $getUserVerificationStatus = $this->verificationStatusService->getUserVerificationStatus($request->user()->id);
 
         if (! $request->user() ||
             ($request->user() instanceof MustVerifyEmail &&
