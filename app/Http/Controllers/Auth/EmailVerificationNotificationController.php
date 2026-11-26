@@ -4,18 +4,29 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+
+// Services
+use App\Services\VerificationStatus\Interfaces\VerificationStatusServiceInterface;
 
 class EmailVerificationNotificationController extends Controller
 {
     /**
      * Send a new email verification notification.
      */
-    public function store(Request $request): JsonResponse|RedirectResponse
+    private VerificationStatusServiceInterface $verificationStatusService;
+
+    public function __construct(VerificationStatusServiceInterface $verificationStatusService)
     {
-        if ($request->user()->hasVerifiedEmail()) {
-            return redirect()->intended('/dashboard');
+        $this->verificationStatusService = $verificationStatusService;
+    }
+
+    public function store(Request $request): JsonResponse
+    {
+        $getUserVerificationStatus = $this->verificationStatusService->findOneBy(['user_id' => $request->user()->id]);
+
+        if ($getUserVerificationStatus->status === 'verified') {
+            return response()->json(['status' => 'already-verified']);
         }
 
         $request->user()->sendEmailVerificationNotification();

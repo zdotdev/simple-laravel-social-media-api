@@ -20,7 +20,6 @@ return new class extends Migration
             $table->string('username')->nullable(false)->unique()->after('email');
             $table->string('password')->nullable(false)->after('username');
             $table->string('refresh_token')->nullable()->after('password');
-            $table->timestamp('email_verified_at')->nullable();
             $table->timestamp('created_at')->useCurrent();
             $table->timestamp('updated_at')->useCurrent()->useCurrentOnUpdate();
         });

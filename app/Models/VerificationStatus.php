@@ -13,6 +13,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 // Interfaces
 use App\Models\Interfaces\VerificationStatusInterface;
 
+/**
+ * @property int $id
+ * @property string $status
+ * @property string $remarks
+ * @property string $updated_at
+ */
 class VerificationStatus extends Model implements VerificationStatusInterface
 {
     protected $table = 'verification_status';

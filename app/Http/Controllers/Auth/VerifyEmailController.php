@@ -3,29 +3,30 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Auth\Events\Verified;
-use Illuminate\Foundation\Auth\EmailVerificationRequest;
-use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\JsonResponse;
+
+// Services
+use App\Services\VerificationStatus\Interfaces\VerificationStatusServiceInterface;
 
 class VerifyEmailController extends Controller
 {
+    protected VerificationStatusServiceInterface $verificationStatusService;
+
+    public function __construct(VerificationStatusServiceInterface $verificationStatusService)
+    {
+        $this->verificationStatusService = $verificationStatusService;
+    }
+
     /**
      * Mark the authenticated user's email address as verified.
+     * @param string $id The ID of the user to verify.
+     * @param string $hash The verification hash.
+     * @return JsonResponse
      */
-    public function __invoke(EmailVerificationRequest $request): RedirectResponse
+    public function __invoke(string $id, string $hash): JsonResponse
     {
-        if ($request->user()->hasVerifiedEmail()) {
-            return redirect()->intended(
-                config('app.frontend_url').'/dashboard?verified=1'
-            );
-        }
+        $this->verificationStatusService->verifyStatus($id, $hash);
 
-        if ($request->user()->markEmailAsVerified()) {
-            event(new Verified($request->user()));
-        }
-
-        return redirect()->intended(
-            config('app.frontend_url').'/dashboard?verified=1'
-        );
+        return response()->json(['message' => 'Email verified successfully'], 200);
     }
 }

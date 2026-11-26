@@ -4,7 +4,21 @@ namespace App\Models\Interfaces;
 
 use App\Models\Interfaces\ModelInterface;
 
-interface UserInterface extends ModelInterface
+use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Models\VerificationStatus;
+
+/**
+ * @property string $id
+ * @property string $first_name
+ * @property string $last_name
+ * @property string $username
+ * @property string $email
+ * @property string $password
+ * @property string $mobile_number
+ * @property string $refresh_token
+ * @property VerificationStatus $verificationStatus
+ */
+interface UserInterface extends ModelInterface, MustVerifyEmail
 {
     //
 }
