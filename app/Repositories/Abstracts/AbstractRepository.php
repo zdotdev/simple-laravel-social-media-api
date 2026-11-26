@@ -4,6 +4,8 @@ namespace App\Repositories\Abstracts;
 
 // Interfaces
 use App\Repositories\Abstracts\Interfaces\AbstractRepositoryInterface;
+
+// Models
 use App\Models\Interfaces\ModelInterface;
 
 // Classes
@@ -74,7 +76,6 @@ class AbstractRepository implements AbstractRepositoryInterface
         }
 
         if ($model) {
-            /** @var ModelInterface|\Illuminate\Database\Eloquent\Model $model */
             $model->update($this->separateFillable($model, $data));
 
             return $model;
@@ -97,7 +98,6 @@ class AbstractRepository implements AbstractRepositoryInterface
         }
 
         if ($model) {
-            /** @var ModelInterface|\Illuminate\Database\Eloquent\Model $model */
             $model->update($this->separateFillable($model, $data));
             return $model;
         }
@@ -145,7 +145,6 @@ class AbstractRepository implements AbstractRepositoryInterface
         $model = $this->find($id);
 
         if ($model) {
-            /** @var ModelInterface|\Illuminate\Database\Eloquent\Model $model */
             return $model->delete();
         }
 
@@ -162,7 +161,6 @@ class AbstractRepository implements AbstractRepositoryInterface
         $model = $this->findWithoutGlobalScope($id);
 
         if ($model) {
-            /** @var ModelInterface|\Illuminate\Database\Eloquent\Model $model */
             return $model->delete();
         }
 
@@ -177,7 +175,6 @@ class AbstractRepository implements AbstractRepositoryInterface
      */
     private function separateFillable(ModelInterface $model, array $data): array
     {
-        /** @var ModelInterface|\Illuminate\Database\Eloquent\Model $model */
         $fillable = $model->getFillable();
         $onlyFillable = array();
         foreach ($fillable as $attribute) {
