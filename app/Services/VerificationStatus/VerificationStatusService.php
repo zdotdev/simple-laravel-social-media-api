@@ -12,10 +12,14 @@ use App\Services\Abstracts\AbstractService;
 // Repositories
 use App\Repositories\VerificationStatus\Interfaces\VerificationStatusRepositoryInterface;
 
+// Models
+use App\Models\Interfaces\VerificationStatusInterface;
+
 // Utils
 use Exception;
 use App\Exceptions\EmailAlreadyVerified;
 use App\Exceptions\UserNotFound;
+use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 
 class VerificationStatusService extends AbstractService implements VerificationStatusServiceInterface
 {
@@ -42,13 +46,13 @@ class VerificationStatusService extends AbstractService implements VerificationS
         }
 
         if (!hash_equals(sha1($user->getEmailForVerification()), $hash)) {
-            throw new Exception('Invalid verification hash');
+            throw new ConflictHttpException('Invalid verification hash');
         }
 
         $verificationStatus = $this->findOneBy(['user_id' => $id]);
 
         if (!$verificationStatus) {
-            throw new Exception('Can\'t verify status');
+            throw new ConflictHttpException('Can\'t verify status');
         }
 
         if ($verificationStatus->status === 'verified') {
@@ -64,14 +68,14 @@ class VerificationStatusService extends AbstractService implements VerificationS
      * Checks the verification status of a given entity by its ID.
      * @param string $id The ID of the entity to check.
      */
-    public function checkVerificationStatus(string $id): string
+    public function getUserVerificationStatus(string $id): VerificationStatusInterface
     {
         $verificationStatus = $this->findOneBy(['user_id' => $id]);
 
         if (!$verificationStatus) {
-            throw new Exception('Can\'t check status');
+            throw new ConflictHttpException('Can\'t check status');
         }
 
-        return $verificationStatus->status;
+        return $verificationStatus;
     }
 }
