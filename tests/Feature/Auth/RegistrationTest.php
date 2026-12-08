@@ -55,6 +55,7 @@ class RegistrationTest extends TestCase
         ]);
 
         if ($response->status() === 204) {
+            $response->assertNoContent();
             return User::where('email', $email)->firstOrFail();
         }
 
@@ -76,6 +77,17 @@ class RegistrationTest extends TestCase
         $response->assertStatus(204);
     }
 
+    public function test_multiple_registration_under_one_minute(): void
+    {
+        $userOne = $this->registerUser();
+
+        $userTwo = $this->registerUser();
+
+        $this->assertInstanceOf(User::class, $userOne);
+
+        $userTwo->assertStatus(429);
+    }
+
     public function test_register_user_with_weak_password(): void
     {
         $response = $this->registerUser('password');
@@ -87,9 +99,13 @@ class RegistrationTest extends TestCase
     {
         $userOne = $this->registerUser();
 
+        $this->travel(5)->minutes();
+
         $userTwo = $this->registerUser(email: $userOne->email);
 
         $userTwo->assertStatus(409);
+
+        $this->travelBack();
     }
 
     public function test_register_user_with_invalid_email(): void
@@ -103,7 +119,11 @@ class RegistrationTest extends TestCase
     {
         $userOne = $this->registerUser();
 
+        $this->travel(5)->minutes();
+
         $response = $this->registerUser(username: $userOne->username);
+
+        $this->travelBack();
 
         $response->assertStatus(409);
     }
@@ -112,7 +132,11 @@ class RegistrationTest extends TestCase
     {
         $userOne = $this->registerUser();
 
+        $this->travel(5)->minutes();
+
         $response = $this->registerUser(mobileNumber: $userOne->mobile_number);
+
+        $this->travelBack();
 
         $response->assertStatus(409);
     }
