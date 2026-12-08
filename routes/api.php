@@ -18,7 +18,7 @@ Route::get('/', function () {
 
 Route::prefix('auth')->group(function () {
     Route::post('/register', [RegisteredUserController::class, 'store'])
-        ->middleware('guest')
+        ->middleware('guest', 'throttle:1,5')
         ->name('register');
 
     Route::get('/verify-email/{id}/{hash}', VerifyEmailController::class)
