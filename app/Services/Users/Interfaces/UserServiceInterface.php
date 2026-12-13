@@ -8,6 +8,7 @@ use App\Services\Abstracts\Interfaces\AbstractServiceInterface;
 
 // Models
 use App\Models\Interfaces\UserInterface;
+use App\Models\User;
 
 // Utils
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
@@ -25,4 +26,8 @@ interface UserServiceInterface extends AbstractServiceInterface
      * @return UserInterface|null
      */
     public function findByUuid(string $uuid): ?UserInterface;
+
+    public function findByEitherEmailOrUsername(string $emailOrUsername): ?UserInterface;
+
+    public function validateUserCredentials(string $emailOrUsername, string $password): UserInterface;
 }
