@@ -7,19 +7,46 @@ use App\Http\Requests\Auth\LoginRequest;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
+use Tymon\JWTAuth\JWTAuth;
+
+// Services
+use App\Services\Users\Interfaces\UserServiceInterface;
+use Illuminate\Support\Facades\Log;
 
 class AuthenticatedSessionController extends Controller
 {
+
+    // protected UserServiceInterface $userService;
+    public function __construct(
+        private readonly UserServiceInterface $userService,
+        private readonly JWTAuth $jwt,
+        )
+    {
+    }
+
     /**
      * Handle an incoming authentication request.
      */
     public function store(LoginRequest $request): Response
     {
-        $request->authenticate();
+        $emailOrUsername = $request->input('email');
+        $password = $request->input('password');
 
-        $request->session()->regenerate();
+        $user = $this->userService->validateUserCredentials($emailOrUsername, $password);
 
-        return response()->noContent();
+        $token = $this->jwt->fromUser($user);
+
+        // $request->session()->regenerate();
+
+        return response()->noContent()->withCookie(cookie(
+            name: 'access_token',
+            value: $token,
+            minutes: config('jwt.ttl'),
+            path: '/',
+            secure: true,
+            httpOnly: true,
+            sameSite: 'lax',
+        ));
     }
 
     /**
@@ -27,12 +54,15 @@ class AuthenticatedSessionController extends Controller
      */
     public function destroy(Request $request): Response
     {
+        // This must run first cuz JWT guard clears the authenticated user during logout, so $request->user() afterward may be null.
+        Log::debug($request->user()->getAuthIdentifier());
+
         Auth::guard('web')->logout();
 
-        $request->session()->invalidate();
+        // $request->session()->invalidate();
 
-        $request->session()->regenerateToken();
+        // $request->session()->regenerateToken();
 
-        return response()->noContent();
+        return response()->noContent()->withCookie(cookie()->forget('access_token', '/'));;
     }
 }
