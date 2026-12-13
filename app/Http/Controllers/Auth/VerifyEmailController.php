@@ -10,11 +10,8 @@ use App\Services\VerificationStatus\Interfaces\VerificationStatusServiceInterfac
 
 class VerifyEmailController extends Controller
 {
-    protected VerificationStatusServiceInterface $verificationStatusService;
-
-    public function __construct(VerificationStatusServiceInterface $verificationStatusService)
+    public function __construct(private readonly VerificationStatusServiceInterface $verificationStatusService)
     {
-        $this->verificationStatusService = $verificationStatusService;
     }
 
     /**
