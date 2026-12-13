@@ -6,6 +6,7 @@ use App\Models\Interfaces\ModelInterface;
 
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Models\VerificationStatus;
+use Tymon\JWTAuth\Contracts\JWTSubject;
 
 /**
  * @property string $id
@@ -18,7 +19,7 @@ use App\Models\VerificationStatus;
  * @property string $refresh_token
  * @property VerificationStatus $verificationStatus
  */
-interface UserInterface extends ModelInterface, MustVerifyEmail
+interface UserInterface extends ModelInterface, MustVerifyEmail, JWTSubject
 {
     //
 }
