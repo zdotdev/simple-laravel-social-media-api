@@ -13,7 +13,7 @@ use App\Services\Users\Interfaces\UserServiceInterface;
 class RegisteredUserController extends Controller
 {
 
-    public function __construct(private readonly UserServiceInterface $userServiceInterface)
+    public function __construct(private readonly UserServiceInterface $userService)
     {
     }
 
@@ -23,7 +23,7 @@ class RegisteredUserController extends Controller
      */
     public function store(RegisterRequest $request): Response
     {
-        $user = $this->userServiceInterface->create([
+        $user = $this->userService->create([
             'first_name' => $request->firstName,
             'last_name' => $request->lastName,
             'username' => $request->username,
