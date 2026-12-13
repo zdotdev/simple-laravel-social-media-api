@@ -21,6 +21,14 @@ Route::prefix('auth')->group(function () {
         ->middleware('guest', 'throttle:1,5')
         ->name('register');
 
+    Route::post('/login', [AuthenticatedSessionController::class, 'store'])
+        ->middleware('guest', 'throttle:3,5')
+        ->name('login');
+
+    Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
+        ->middleware('auth', 'throttle:3,5')
+        ->name('logout');
+
     Route::get('/verify-email/{id}/{hash}', VerifyEmailController::class)
         ->middleware(['signed','throttle:6,1'])
         ->name('verification.verify');
