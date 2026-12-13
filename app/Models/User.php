@@ -10,6 +10,7 @@ use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Tymon\JWTAuth\Contracts\JWTSubject;
 
 // Interface
 use App\Models\VerificationStatus;
@@ -26,7 +27,7 @@ use App\Models\Interfaces\UserInterface;
  * @property string $refresh_token
  * @property VerificationStatus $verificationStatus
  */
-class User extends Authenticatable implements UserInterface, MustVerifyEmail
+class User extends Authenticatable implements UserInterface, MustVerifyEmail, JWTSubject
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable, HasApiTokens, HasUuids;
@@ -77,5 +78,26 @@ class User extends Authenticatable implements UserInterface, MustVerifyEmail
     public function verificationStatus(): HasOne
     {
         return $this->hasOne(VerificationStatus::class);
+    }
+
+    /**
+     * Get the identifier that will be stored in the subject claim of the JWT.
+     *
+     * @return mixed
+     */
+
+    public function getJWTIdentifier()
+    {
+        return $this->getKey();
+    }
+
+    /**
+     * Return a key value array, containing any custom claims to be added to the JWT.
+     *
+     * @return array
+     */
+    public function getJWTCustomClaims()
+    {
+        return [];
     }
 }
